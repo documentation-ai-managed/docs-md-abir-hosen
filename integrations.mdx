@@ -1,0 +1,148 @@
+---
+title: Integrations and Connections
+description: Connect Test.com domains with third-party services to enhance your website functionality and online setup.
+---
+
+## Overview
+
+Connect your Test.com domain to popular third-party services for hosting, email, security, and development tools. These integrations help you build a professional online presence quickly.
+
+<Columns cols={3}>
+  <Card title="DNS Hosting" icon="globe" href="#dns-configuration">
+    Point your domain to hosting providers like Vercel or Netlify.
+  </Card>
+  <Card title="Email Services" icon="mail" href="#email-integrations">
+    Set up professional email with Google Workspace or Zoho Mail.
+  </Card>
+  <Card title="SSL Certificates" icon="shield" href="#ssl-setup">
+    Secure your site with free Let's Encrypt or paid options.
+  </Card>
+</Columns>
+
+## DNS Configuration for Hosting
+
+Configure DNS records to connect your Test.com domain to hosting platforms. Update records in your domain registrar's DNS panel.
+
+<Callout kind="info">
+  Changes propagate in `<24` hours, often faster. Verify with `dig yourdomain.com`.
+</Callout>
+
+<Steps>
+  <Step title="Log in to DNS Panel" icon="login">
+    Access your Test.com domain management dashboard.
+  </Step>
+  <Step title="Add A Record" icon="plus">
+    Create an A record pointing `@` to your host's IP, like `192.0.2.1`.
+  </Step>
+  <Step title="Add CNAME" icon="link">
+    Add `www` CNAME to `@` for www subdomain support.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Use `nslookup yourdomain.com` to confirm.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Vercel,Netlify">
+  ```bash
+  # Vercel nameservers (update in registrar)
+  ns1.vercel-dns.com
+  ns2.vercel-dns.com
+  ```
+  ```bash
+  # Netlify (add to custom DNS)
+  A @ 104.198.14.52
+  CNAME www yoursite.netlify.app
+  ```
+</CodeGroup>
+
+## Email Service Integrations
+
+Set up email hosting with MX records. Choose providers based on your needs.
+
+<Tabs>
+  <Tab title="Google Workspace" icon="google">
+    <Steps>
+      <Step title="Add MX Records">
+        ```
+        Priority 1: ASPMX.L.GOOGLE.COM
+        Priority 5: ALT1.ASPMX.L.GOOGLE.COM
+        ```
+      </Step>
+      <Step title="Verify Domain">
+        Add TXT record: `google-site-verification=your-code-here`
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Zoho Mail" icon="mail">
+    <CodeGroup tabs="MX,TXT">
+      ```bash
+      Priority 10: mx.zoho.com
+      Priority 20: mx2.zoho.com
+      Priority 50: mx3.zoho.com
+      ```
+      ```bash
+      TXT @ zmail._domainkey.yourdomain.com
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## SSL Certificate Setup
+
+Secure your domain with SSL/TLS certificates to enable HTTPS.
+
+<Callout kind="tip">
+  Use free certificates from Let's Encrypt for most sites. Renew every `90` days automatically.
+</Callout>
+
+<Steps>
+  <Step title="Choose Provider" icon="shield">
+    Select Let's Encrypt via Certbot or your host's panel.
+  </Step>
+  <Step title="Generate Cert" icon="key">
+    Run Certbot: `certbot certonly --standalone -d yourdomain.com`
+  </Step>
+  <Step title="Install Cert" icon="upload">
+    Upload to your server or hosting dashboard.
+  </Step>
+  <Step title="Redirect HTTP" icon="redirect">
+    Add `.htaccess` rule for HTTP to HTTPS.
+  </Step>
+</Steps>
+
+```apache
+# .htaccess redirect
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+## Web Development Tool Connections
+
+Link your domain to modern deployment platforms.
+
+<ExpandableGroup>
+  <Expandable title="Vercel Deployment" default-open="true">
+    Connect via Vercel dashboard:
+    
+    1. Add domain `yourdomain.com`.
+    2. Verify DNS propagation.
+    3. Enable automatic SSL.
+  </Expandable>
+  <Expandable title="Netlify + GitHub">
+    Link GitHub repo, add custom domain, and deploy previews automatically.
+  </Expandable>
+</ExpandableGroup>
+
+<Columns cols={2}>
+  <Card title="GitHub Actions" icon="github" href="https://github.com" target="_blank">
+    Automate deployments with CI/CD.
+  </Card>
+  <Card title="Cloudflare" icon="cloud" href="https://dash.cloudflare.com" target="_blank">
+    CDN and security proxy.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Test all integrations thoroughly. Monitor DNS with tools like WhatsMyDNS.
+</Callout>

@@ -1,0 +1,129 @@
+---
+title: Features of Test.com
+description: Explore the essential tools and capabilities that make Test.com ideal for establishing and managing your online identity.
+---
+
+## Overview
+
+Test.com provides premium domain names that help you build a memorable online presence. You access a curated catalog of high-value domains, complete with secure purchasing, an intuitive dashboard, and tools optimized for branding and SEO. These features ensure you quickly secure and manage domains that drive business growth.
+
+<Callout kind="info">
+  All domains on Test.com undergo rigorous valuation to guarantee premium quality and market relevance.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities through these highlighted features:
+
+<Columns cols={2}>
+  <Card title="Premium Domain Catalog" icon="star" href="#premium-catalog">
+    Browse thousands of handpicked domains with detailed appraisals and availability checks.
+  </Card>
+  <Card title="Secure Checkout" icon="shield" href="#secure-checkout">
+    Complete purchases in under 60 seconds with multiple payment options.
+  </Card>
+  <Card title="Management Dashboard" icon="settings" href="#dashboard">
+    Centralized control for renewals, transfers, and DNS configuration.
+  </Card>
+  <Card title="Branding & SEO Tools" icon="trending-up" href="#branding-seo">
+    Built-in optimization guides and analytics integration.
+  </Card>
+</Columns>
+
+## Premium Domain Catalog
+
+<Expandable title="How to Search Domains" default-open="true">
+  Use the search bar to filter by keywords, length, or extension. Each listing shows estimated value, comparable sales, and trademark status.
+
+  ```javascript
+  // Example API search (if integrating programmatically)
+  const searchDomains = async (query) => {
+    const response = await fetch('https://api.test.com/v1/domains/search?q=' + query);
+    return response.json();
+  };
+
+  searchDomains('tech').then(domains => console.log(domains));
+  ```
+</Expandable>
+
+## Secure and Fast Checkout
+
+Purchasing a domain is streamlined for speed and security.
+
+<Steps>
+  <Step title="Select Domain" icon="search">
+    Choose from available options in the catalog.
+  </Step>
+  <Step title="Review Details" icon="file-text">
+    Verify appraisal and terms.
+  </Step>
+  <Step title="Complete Payment" icon="credit-card">
+    Use card, PayPal, or crypto with instant confirmation.
+  </Step>
+  <Step title="Receive Ownership" icon="check-circle">
+    Get transfer details via email within minutes.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Transactions use end-to-end encryption and comply with ICANN standards.
+</Callout>
+
+## Domain Management Dashboard
+
+Access your dashboard at https://dashboard.test.com to handle all domain needs.
+
+<Tabs>
+  <Tab title="Renewals" icon="calendar">
+    Set auto-renew and get reminders.
+
+    | Feature          | Benefit                     |
+    |------------------|-----------------------------|
+    | Auto-Renew       | Never lose your domain      |
+    | Bulk Management  | Handle multiple at once     |
+    | Price Lock       | Fixed rates for 5+ years    |
+  </Tab>
+  <Tab title="DNS Configuration" icon="globe">
+    Custom records for any provider.
+
+    <CodeGroup tabs="A Record,CNAME">
+      ```bash
+      # A Record example
+      Name: @  
+      Type: A  
+      Value: 192.0.2.1
+      ```
+      ```bash
+      # CNAME example
+      Name: www  
+      Type: CNAME  
+      Value: yoursite.test.com
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Transfers" icon="arrow-right">
+    Seamless moves to other registrars.
+  </Tab>
+</Tabs>
+
+## Branding and SEO Advantages
+
+Leverage Test.com domains for superior visibility.
+
+```mermaid
+graph LR
+    A[Purchase Test.com Domain] --> B[Short & Memorable URL]
+    B --> C[Higher Click-Through Rates]
+    B --> D[Better Brand Recall]
+    A --> E[Exact Match Domains]
+    E --> F[SEO Ranking Boost]
+    F --> G[Organic Traffic Growth]
+```
+
+<Expandable title="SEO Best Practices">
+  - Use the domain in meta titles and content.
+  - Enable HTTPS immediately post-purchase.
+  - Integrate with Google Analytics for tracking.
+</Expandable>
+
+These features empower you to establish a professional online identity effortlessly. Start by exploring the catalog today.

@@ -1,0 +1,113 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released for Test.com.
+---
+
+## Recent Updates
+
+Stay informed about all changes to Test.com. You receive automatic notifications in your dashboard when new versions deploy. Review the highlights below to understand improvements to domain search, purchasing, and account management.
+
+<Callout kind="info">
+  Subscribe to the Test.com changelog RSS feed at `/changelog/rss.xml` to get updates delivered directly to your feed reader.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added advanced domain filters: Filter by TLD extensions like `.io`, `.ai`, and premium categories such as tech or e-commerce.
+- Introduced bulk domain evaluation: Assess up to 10 domains at once for availability and valuation.
+
+## Improvements
+
+- Enhanced search performance by 40%, reducing load times to `<100ms` for popular queries.
+- Updated dashboard UI with your brand color `#ffffff` for better readability on dark themes.
+
+## Bug Fixes
+
+- Fixed intermittent search failures during peak hours.
+- Resolved pricing display issues for international currencies.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched API for programmatic domain checks: Integrate Test.com into your apps via `https://api.test.com/v1/domains/check`.
+- Added webhook support for purchase notifications to `https://your-webhook-url.com/webhook`.
+
+## Improvements
+
+- Streamlined checkout process with one-click purchase for verified accounts.
+
+## Bug Fixes
+
+- Corrected domain availability caching errors that showed stale data.
+- Patched security vulnerability in session handling (no user data affected).
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core domain marketplace launch with 10,000+ premium domains available.
+- User dashboard for managing purchases, favorites, and valuation history.
+
+## Breaking Changes
+
+- Migrated to new authentication: Use `YOUR_API_KEY` instead of legacy tokens.
+
+## Bug Fixes
+
+- Initial stability fixes for high-traffic search endpoints.
+
+</Update>
+
+## Key Enhancements Summary
+
+Review major improvements across releases in this overview:
+
+| Version | Key Changes | Impact |
+|---------|-------------|--------|
+| v1.2.0 | Advanced filters, bulk eval | Faster domain discovery |
+| v1.1.0 | API & webhooks | Better integrations |
+| v1.0.0 | Marketplace launch | Full platform availability |
+
+## Upcoming Features
+
+Get a preview of what's coming next. These enhancements build on your feedback.
+
+<Columns cols={2}>
+  <Card title="AI Domain Suggestions" icon="zap" href="/docs/ai-suggestions">
+    Generate creative domain names using AI powered by your business keywords.
+  </Card>
+  <Card title="Bulk Purchases" icon="package" href="/docs/bulk-purchases">
+    Buy multiple domains in one transaction with volume discounts.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Provide feedback on upcoming features via the dashboard or email `feedback@test.com`. Your input shapes Test.com's roadmap.
+</Callout>
+
+## How to Check for Updates
+
+Follow these steps to ensure you run the latest version:
+
+<Steps>
+  <Step title="Access Dashboard" icon="monitor">
+    Log in at `https://dashboard.test.com`.
+  </Step>
+  <Step title="View Notifications" icon="bell">
+    Check the bell icon for release notes.
+  </Step>
+  <Step title="Update Integrations" icon="settings">
+    Refresh your `API_KEY` if using v1.0.0 endpoints.
+  </Step>
+</Steps>
+
+<Expandable title="Full Version History" default-open="false">
+  Older releases are archived. Contact support for details on v0.x versions.
+</Expandable>
